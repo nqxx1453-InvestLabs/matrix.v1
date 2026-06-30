@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Algeni — Mobil Uyumlu Staking & Finansal Özgürlük Simülatörü</title>
+    <meta name="description" content="Altın oran tavanlı Algeni Staking Protokolü. Mobil öncelikli, global matrix arka planlı ve etkileşimli geçiş efektli profesyonel simülatör.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style_mobile.css">
+</head>
+<body>
+    <!-- Global Matrix Background Canvas -->
+    <canvas id="global-matrix-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-symbol">Φ</span>
+                <span class="logo-text">Algeni <span class="logo-badge">M-PRO</span></span>
+            </a>
+            <button class="mobile-nav-toggle" aria-label="Menüyü Aç" id="nav-toggle-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay Menu -->
+    <div class="mobile-menu-overlay" id="mobile-menu">
+        <nav class="mobile-nav-links">
+            <a href="#hero" class="m-nav-link">Giriş</a>
+            <a href="#simulator" class="m-nav-link">Stake Simülatörü</a>
+            <a href="#freedom-roadmap" class="m-nav-link">Özgürlük Yol Haritası</a>
+            <a href="#trade-desk" class="m-nav-link">Trade Masası</a>
+            <a href="#matematik" class="m-nav-link">Matematiksel Model</a>
+        </nav>
+        <div class="menu-footer">
+            <span class="status-dot green"></span>
+            <span>TRON Network: Online</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content animate-fade-in">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    Mobil Öncelikli Taslak v1.0
+                </div>
+                <h1 class="hero-title">
+                    Geleneksel Finansı Aşın, <br>
+                    <span class="text-gradient">Özgürlüğünüzü</span> Kurun
+                </h1>
+                <p class="hero-description">
+                    Paranızın banka mevduatlarında nasıl eridiğini, Algeni'nin Altın Oran ($\Phi$) algoritmaları ve ekip arbitraj operasyonlarıyla nasıl katlanarak büyüdüğünü mobil cihazınızdan deneyimleyin.
+                </p>
+                <div class="hero-actions">
+                    <a href="#simulator" class="btn btn-primary btn-lg">Simülasyon</a>
+                    <a href="#freedom-roadmap" class="btn btn-secondary btn-lg">Yol Haritası</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual animate-slide-up">
+                <div class="interactive-card token-card">
+                    <div class="token-header">
+                        <div class="token-title-group">
+                            <span class="token-logo">Φ</span>
+                            <div>
+                                <h4 class="token-name">Algeni Token</h4>
+                                <span class="token-symbol">ALG (TRC-20)</span>
+                            </div>
+                        </div>
+                        <span class="token-price" id="hero-token-price">$1.0000 USD</span>
+                    </div>
+                    <div class="token-body">
+                        <div class="token-stat-row">
+                            <span>Sistemdeki Toplam Kilitli Değer:</span>
+                            <strong id="hero-total-staked">94,821,390 ALG</strong>
+                        </div>
+                        <div class="token-stat-row">
+                            <span>Mevduat Bankası (TRY):</span>
+                            <strong class="text-red">%45.0 APY</strong>
+                        </div>
+                        <div class="token-stat-row">
+                            <span>Algeni Staking:</span>
+                            <strong class="text-green" id="hero-avg-apy">%128.4 APY</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Simulator Section -->
+    <section id="simulator" class="simulator-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="badge">Simülasyon</div>
+                <h2 class="section-title">Banka Karşılaştırmalı Stake</h2>
+                <p class="section-subtitle">
+                    Yatırım tutarınızı girin, bankalarla olan devasa kazanç farkını ve hedeflerinize ne kadar sürede ulaşacağınızı görün.
+                </p>
+            </div>
+
+            <div class="simulator-grid">
+                <!-- Control Panel (Left/Top) -->
+                <div class="simulator-card control-card animate-slide-up">
+                    <h3 class="card-title">Yatırım Parametreleri</h3>
+                    
+                    <!-- Stake Amount Slider -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <span>Yatırım Tutarı</span>
+                            <span class="label-value" id="val-stake-amount">10,000 ALG</span>
+                        </div>
+                        <input type="range" id="param-stake-amount" min="100" max="250000" step="100" value="10000" class="range-slider">
+                        <div class="range-hints">
+                            <span>Min: 100 ALG</span>
+                            <span>Max: 250k ALG</span>
+                        </div>
+                    </div>
+
+                    <!-- Lock-up Period Selector -->
+                    <div class="form-group">
+                        <label class="form-label">Algeni Stake Vadesi</label>
+                        <div class="tier-selector">
+                            <button class="tier-btn active" data-tier="365" data-cap="1.618">
+                                <span class="tier-name">365 Gün Kilit</span>
+                                <span class="tier-yield">Maks %1.618 / gün</span>
+                            </button>
+                            <button class="tier-btn" data-tier="180" data-cap="1.000">
+                                <span class="tier-name">180 Gün Vade</span>
+                                <span class="tier-yield">Maks %1.000 / gün</span>
+                            </button>
+                            <button class="tier-btn" data-tier="90" data-cap="0.618">
+                                <span class="tier-name">90 Gün Vade</span>
+                                <span class="tier-yield">Maks %0.618 / gün</span>
+                            </button>
+                            <button class="tier-btn" data-tier="30" data-cap="0.382">
+                                <span class="tier-name">30 Gün Vade</span>
+                                <span class="tier-yield">Maks %0.382 / gün</span>
+                            </button>
+                            <button class="tier-btn" data-tier="esnek" data-cap="0.236">
+                                <span class="tier-name">Esnek (1 Gün)</span>
+                                <span class="tier-yield">Maks %0.236 / gün</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Market Conditions -->
+                    <div class="form-group">
+                        <label class="form-label">Ekip Trade Performansı</label>
+                        <div class="market-selector">
+                            <button class="market-btn" data-market="bear">
+                                <span class="m-icon">🐻</span>
+                                <span class="m-name">Düşük Sezon</span>
+                            </button>
+                            <button class="market-btn active" data-market="stable">
+                                <span class="m-icon">📊</span>
+                                <span class="m-name">Dengeli</span>
+                            </button>
+                            <button class="market-btn" data-market="bull">
+                                <span class="m-icon">🐂</span>
+                                <span class="m-name">Yüksek</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Compound Frequency -->
+                    <div class="form-group">
+                        <label class="form-label">Bileşik Faiz Sıklığı</label>
+                        <select id="param-compound" class="select-control">
+                            <option value="none">Uygulama (Basit Faiz)</option>
+                            <option value="daily" selected>Günlük Otomatik Re-stake</option>
+                            <option value="weekly">Haftalık Re-stake</option>
+                        </select>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <span>Simülasyon Süresi</span>
+                            <span class="label-value" id="val-duration">60 Gün</span>
+                        </div>
+                        <input type="range" id="param-duration" min="15" max="120" step="5" value="60" class="range-slider">
+                    </div>
+
+                    <div class="simulator-actions">
+                        <button id="btn-run" class="btn btn-primary btn-full">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            <span>Başlat</span>
+                        </button>
+                        <button id="btn-reset" class="btn btn-secondary" disabled>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Panel (Right/Bottom) -->
+                <div class="simulator-card dashboard-card animate-slide-up">
+                    <div class="db-header">
+                        <div class="db-title-group">
+                            <span class="db-status-badge IDLE" id="sim-status">BEKLEMEDE</span>
+                            <h3 class="card-title">Canlı Kıyaslama</h3>
+                        </div>
+                        <div class="sim-progress">Gün: <span id="sim-current-day">0</span>/<span id="sim-total-days">60</span></div>
+                    </div>
+
+                    <!-- Compare Metrics Grid -->
+                    <div class="compare-metrics-grid">
+                        <div class="metric-box box-algeni">
+                            <span class="m-label">Algeni</span>
+                            <span class="m-val text-gold" id="metric-balance">10,000.00 ALG</span>
+                            <span class="m-sub" id="metric-earned">Net: 0.00 ALG</span>
+                        </div>
+                        <div class="metric-box box-bank-try">
+                            <span class="m-label">Banka (TRY)</span>
+                            <span class="m-val" id="metric-bank-try">10,000.00 ₺</span>
+                            <span class="m-sub" id="metric-bank-try-earned">Faiz (%45)</span>
+                        </div>
+                        <div class="metric-box box-bank-usd">
+                            <span class="m-label">Banka (USD)</span>
+                            <span class="m-val" id="metric-bank-usd">$10,000.00</span>
+                            <span class="m-sub" id="metric-bank-usd-earned">Faiz (%3)</span>
+                        </div>
+                        <div class="metric-box box-advantage">
+                            <span class="m-label">Kazanç Farkı</span>
+                            <span class="m-val text-green" id="metric-multiplier">1.0x</span>
+                            <span class="m-sub">Algeni Üstünlüğü</span>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Tabs -->
+                    <div class="dashboard-tabs">
+                        <button class="tab-btn active" data-tab="tab-chart">Grafik</button>
+                        <button class="tab-btn" data-tab="tab-milestones">Mil taşları</button>
+                        <button class="tab-btn" data-tab="tab-table">Defter</button>
+                        <button class="tab-btn" data-tab="tab-contract">Sözleşme</button>
+                    </div>
+
+                    <!-- Tab Content 1: Chart -->
+                    <div class="tab-content active" id="tab-chart">
+                        <div class="chart-container">
+                            <canvas id="simChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 2: Milestones -->
+                    <div class="tab-content" id="tab-milestones">
+                        <div class="milestones-timeline" id="milestones-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 3: Ledger Table -->
+                    <div class="tab-content" id="tab-table">
+                        <div class="table-wrapper">
+                            <table class="ledger-table">
+                                <thead>
+                                    <tr>
+                                        <th>Gün</th>
+                                        <th>Algeni Oran</th>
+                                        <th>Algeni Bakiye</th>
+                                        <th>Banka TRY</th>
+                                        <th>Banka USD</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ledger-body">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted">Simülasyon henüz başlatılmadı.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 4: Smart Contract Viewer -->
+                    <div class="tab-content" id="tab-contract">
+                        <div class="contract-viewer">
+                            <div class="cv-header">
+                                <span>AlgeniStakePro.sol</span>
+                                <span class="cv-lang">Solidity</span>
+                            </div>
+                            <pre class="cv-body"><code class="language-solidity" id="contract-code">
+<span class="c-line" id="cl-1"><span class="keyword">contract</span> <span class="title">AlgeniStakeProtocol</span> {</span>
+<span class="c-line" id="cl-2">    <span class="keyword">uint256</span> <span class="keyword">public</span> <span class="keyword">constant</span> GOLDEN_RATIO = <span class="number">1618</span>; <span class="comment">// Φ * 1000</span></span>
+<span class="c-line" id="cl-3">    <span class="keyword">uint256</span> <span class="keyword">public</span> <span class="keyword">constant</span> BASE_FLOOR = <span class="number">100</span>;     <span class="comment">// 0.100% * 1000</span></span>
+<span class="c-line" id="cl-4">    <span class="keyword">uint256</span> <span class="keyword">public</span> <span class="keyword">constant</span> COMMISSION_RATE = <span class="number">10</span>; <span class="comment">// 10% commission</span></span>
+<span class="c-line" id="cl-5"></span>
+<span class="c-line" id="cl-6">    <span class="keyword">function</span> <span class="title">calculateDailyYield</span>(<span class="keyword">uint256</span> amount, <span class="keyword">uint256</span> performance, <span class="keyword">uint256</span> tierMax) <span class="keyword">external</span> <span class="keyword">pure</span> <span class="keyword">returns</span> (<span class="keyword">uint256</span> gross, <span class="keyword">uint256</span> net, <span class="keyword">uint256</span> comm) {</span>
+<span class="c-line" id="cl-7">        <span class="keyword">uint256</span> rate = BASE_FLOOR + (performance * (tierMax - BASE_FLOOR) / <span class="number">100</span>);</span>
+<span class="c-line" id="cl-8">        <span class="keyword">if</span> (rate > tierMax) rate = tierMax;</span>
+<span class="c-line" id="cl-9">        </span>
+<span class="c-line" id="cl-10">        gross = (amount * rate) / <span class="number">100000</span>;</span>
+<span class="c-line" id="cl-11">        comm = (gross * COMMISSION_RATE) / <span class="number">100</span>;</span>
+<span class="c-line" id="cl-12">        net = gross - comm;</span>
+<span class="c-line" id="cl-13">    }</span>
+<span class="c-line" id="cl-14">}</span>
+                            </code></pre>
+                        </div>
+                    </div>
+
+                    <!-- TVM Logs -->
+                    <div class="blockchain-terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">TRON Virtual Machine Event Stream</span>
+                        </div>
+                        <div class="terminal-body" id="terminal-logs">
+                            <div class="log-line system-log">[System] Kıyaslama motoru aktif. Simülasyonu başlatın.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Freedom Roadmap Section -->
+    <section id="freedom-roadmap" class="freedom-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="badge">Finansal Özgürlük</div>
+                <h2 class="section-title">Özgürlük Yol Haritası</h2>
+                <p class="section-subtitle">
+                    Yatırdığınız miktara göre hangi finansal özgürlük aşamasında olduğunuzu anlık olarak takip edin.
+                </p>
+            </div>
+
+            <div class="roadmap-stages">
+                <div class="stage-card" id="stage-1">
+                    <div class="stage-num">Aşama 1</div>
+                    <h4>Çekirdek Yatırım (Seed)</h4>
+                    <p class="stage-range">100 - 5,000 ALG</p>
+                    <p class="stage-desc">Finansal birikimin ilk adımı. Günlük getiriler kahve veya küçük faturaları karşılar.</p>
+                    <div class="stage-status">Devre Dışı</div>
+                </div>
+                <div class="stage-card" id="stage-2">
+                    <div class="stage-num">Aşama 2</div>
+                    <h4>Pasif Gelir Odaklı Büyüme</h4>
+                    <p class="stage-range">5,000 - 25,000 ALG</p>
+                    <p class="stage-desc">Kartopu etkisi başlar. Günlük stake kazancınız, haftalık alışveriş giderlerini karşılar.</p>
+                    <div class="stage-status">Devre Dışı</div>
+                </div>
+                <div class="stage-card" id="stage-3">
+                    <div class="stage-num">Aşama 3</div>
+                    <h4>Finansal Güvence</h4>
+                    <p class="stage-range">25,000 - 100,000 ALG</p>
+                    <p class="stage-desc">Temel geçim garantide. Aylık kira ve faturalarınız Algeni staking motoru tarafından ödenir.</p>
+                    <div class="stage-status">Devre Dışı</div>
+                </div>
+                <div class="stage-card" id="stage-4">
+                    <div class="stage-num">Aşama 4</div>
+                    <h4>Tam Finansal Özgürlük</h4>
+                    <p class="stage-range">100,000+ ALG</p>
+                    <p class="stage-desc">Çalışmak artık bir seçimdir. Günlük stake kazancınız asgari yaşam standartlarının çok üzerindedir.</p>
+                    <div class="stage-status">Devre Dışı</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Trading Desk & Matrix Screen -->
+    <section id="trade-desk" class="trade-desk-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="badge">Operasyon Masası</div>
+                <h2 class="section-title">Ekip Arbitraj & Trading Masası</h2>
+                <p class="section-subtitle">
+                    Stake ettiğiniz fonlar, Beid Group'un 24 saat çalışan algoritmik botları ve arbitraj masası tarafından değerlendirilir.
+                </p>
+            </div>
+
+            <div class="trade-desk-grid">
+                <!-- Matrix Screen Visual -->
+                <div class="trade-card matrix-card">
+                    <div class="tc-header">
+                        <span class="tc-dot green"></span>
+                        <span>Canlı Arbitraj Dağıtımı & Matrix Akışı</span>
+                    </div>
+                    <div class="matrix-container-wrapper">
+                        <!-- Custom canvas in app_mobile.js will draw here -->
+                        <canvas id="matrix-canvas"></canvas>
+                        <div class="matrix-overlay-text">
+                            <div class="mot-row">SYS_STATUS: <span class="text-green">RUNNING</span></div>
+                            <div class="mot-row">ALG_ENGINE: <span class="text-gold">Φ 1.618 ACTIVE</span></div>
+                            <div class="mot-row">OPERATIONS: <span class="text-green" id="mot-ops">148,920</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trade Monitor Logs & Analytics -->
+                <div class="trade-card monitor-card">
+                    <div class="tc-header">
+                        <span class="tc-dot yellow"></span>
+                        <span>Ekip Operasyon İzleyici</span>
+                    </div>
+                    <div class="monitor-stats">
+                        <div class="ms-box">
+                            <span class="ms-label">Aktif Botlar</span>
+                            <span class="ms-val text-green" id="bot-count">42</span>
+                        </div>
+                        <div class="ms-box">
+                            <span class="ms-label">24s Hacim</span>
+                            <span class="ms-val text-gold" id="volume-val">$4,812,940</span>
+                        </div>
+                        <div class="ms-box">
+                            <span class="ms-label">Başarı Oranı</span>
+                            <span class="ms-val text-green">%99.82</span>
+                        </div>
+                    </div>
+                    <div class="monitor-logs" id="trade-logs">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mathematics Section -->
+    <section id="matematik" class="math-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="badge">Matematiksel Teori</div>
+                <h2 class="section-title">Altın Oran Dağıtım Algoritması</h2>
+                <p class="section-subtitle">
+                    Algeni, getiri eğrilerini doğanın denge sabitiyle disipline eder. Bu sayede sürdürülebilir bir finansal ekosistem inşa edilir.
+                </p>
+            </div>
+
+            <div class="math-grid">
+                <div class="math-card">
+                    <h3>Altın Oran Limitasyonu</h3>
+                    <p>
+                        Birçok DeFi projesi kontrolsüz getiri vaatleriyle enflasyon döngüsüne girer ve token değerini sıfırlar. Algeni'de ise günlük maksimum getiri tavanı ($\Phi = 1.618$) olarak sabitlenmiştir.
+                    </p>
+                    <div class="equation-box">
+                        $$Yield_{day} \in [0.100\%, \Phi^{tier}\%]$$
+                        $$\Phi = \frac{1 + \sqrt{5}}{2} \approx 1.618$$
+                    </div>
+                </div>
+                
+                <div class="math-card interactive-steps-card">
+                    <h3>Matematiksel Kademeler</h3>
+                    <div class="math-step">
+                        <span class="m-step-num">1</span>
+                        <div>
+                            <strong>$\Phi = 1.618$ (365 Gün):</strong> En üst sınır. Uzun vadeli sabır en yüksek tavanla ödüllendirilir.
+                        </div>
+                    </div>
+                    <div class="math-step">
+                        <span class="m-step-num">2</span>
+                        <div>
+                            <strong>$1.000$ (180 Gün):</strong> Dengeleyici adım. Getiri tavanı tam sayı birimine sabitlenir.
+                        </div>
+                    </div>
+                    <div class="math-step">
+                        <span class="m-step-num">3</span>
+                        <div>
+                            <strong>$\Phi^{-1} = 0.618$ (90 Gün):</strong> Orta ölçekli vade. Ters altın oran basamağı.
+                        </div>
+                    </div>
+                    <div class="math-step">
+                        <span class="m-step-num">4</span>
+                        <div>
+                            <strong>$\Phi^{-2} = 0.382$ (30 Gün):</strong> Kısa vade tavanı.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-symbol">Φ</span>
+                    <span class="logo-text">Algeni</span>
+                </a>
+                <p class="footer-desc">
+                    Altın oran disipliniyle yönetilen, şeffaf ve sürdürülebilir yeni nesil stake protokolü simülasyonu.
+                </p>
+                <div class="footer-copyright">
+                    © 2026 Algeni. Tüm hakları saklıdır. Beid Group iştirakidir.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MathJax for nice equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="app_mobile.js"></script>
+</body>
+</html>
